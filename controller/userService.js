@@ -49,9 +49,24 @@ const loginUser = async (req, res) => {
     res.status(400).json({ message: error.message });
   }
 };
-
+//update username function
+const updateUsername = async (req, res) => {
+  try {
+    const { email, username } = req.body;
+    const existingUser = await user.findOne({ email });
+    if (!existingUser) {
+      return res.status(400).json({ message: 'User not found' });
+    }
+    existingUser.username = username;
+    await existingUser.save();
+    res.status(200).json({ message: 'Username updated successfully' });
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
+};
 
 module.exports = { 
     createUser, 
-    loginUser
+    loginUser,
+    updateUsername
  };
